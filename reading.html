@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading · Ayush Kumar Sinha</title>
+  <meta name="description" content="What I'm reading.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page wide">
+    <nav class="top">
+      <a href="index.html">About</a>
+      <a href="reading.html" class="active">Reading</a>
+    </nav>
+
+    <div class="reading">
+      <aside class="sidebar"><ul id="topics"></ul></aside>
+      <section class="content" id="content"></section>
+    </div>
+  </main>
+
+  <script src="reading-list.js"></script>
+  <script>
+    (function () {
+      var data = window.READING_LIST || [];
+      var nav = document.getElementById("topics");
+      var content = document.getElementById("content");
+      var LABEL = { reading: "reading now", read: "read", "to-read": "to read" };
+
+      function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""); }
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+
+      data.forEach(function (t) {
+        var li = el("li"), a = el("a", t.topic);
+        a.href = "#" + slug(t.topic);
+        a.dataset.slug = slug(t.topic);
+        li.appendChild(a);
+        nav.appendChild(li);
+      });
+
+      function render() {
+        var s = location.hash.slice(1) || (data[0] && slug(data[0].topic));
+        var t = data.filter(function (x) { return slug(x.topic) === s; })[0] || data[0];
+        Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
+          a.classList.toggle("active", t && a.dataset.slug === slug(t.topic));
+        });
+        content.textContent = "";
+        if (!t) { content.appendChild(el("p", "Nothing here yet.")); return; }
+        content.appendChild(el("h2", t.topic));
+        if (!t.items.length) { content.appendChild(el("p", "Nothing here yet.")); return; }
+        var ul = el("ul");
+        t.items.forEach(function (it) {
+          var li = el("li"); li.className = "item";
+          if (it.url) { var a = el("a", it.title); a.href = it.url; li.appendChild(a); }
+          else li.appendChild(document.createTextNode(it.title));
+          var meta = [];
+          if (it.author) meta.push("by " + it.author);
+          if (it.status) meta.push(LABEL[it.status] || it.status);
+          if (meta.length) { var m = el("span", " — " + meta.join(", ")); m.className = "meta"; li.appendChild(m); }
+          if (it.note) { var n = el("div", it.note); n.className = "status"; li.appendChild(n); }
+          ul.appendChild(li);
+        });
+        content.appendChild(ul);
+      }
+
+      window.addEventListener("hashchange", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
