@@ -13,20 +13,10 @@
 // ============================================================
 window.READING_LIST = [
   {
-    topic: "Technology",
+    topic: "RAG",
     items: [
-      { title: "Example Book One", author: "Author Name", status: "reading", note: "Replace me." },
-      { title: "Example Article", author: "Someone", url: "https://example.com", status: "to-read" }
+      { title: "RAG with Zephyr and LangChain", author: "Hugging Face Cookbook", url: "https://huggingface.co/learn/cookbook/en/rag_zephyr_langchain", status: "to-read" },
+      { title: "Advanced RAG", author: "Hugging Face Cookbook", url: "https://huggingface.co/learn/cookbook/en/advanced_rag", status: "to-read" }
     ]
-  },
-  {
-    topic: "Business",
-    items: [
-      { title: "Example Book Two", author: "Author Name", status: "read" }
-    ]
-  },
-  {
-    topic: "Fiction",
-    items: []
   }
 ];
